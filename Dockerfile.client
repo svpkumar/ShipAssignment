@@ -1,0 +1,12 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY protocol.py pc.py ./
+
+EXPOSE 8080
+
+ENV OFFSHORE_HOST=offshore
+ENV OFFSHORE_PORT=9999
+
+CMD ["sh", "-c", "python pc.py --offshore-host=$OFFSHORE_HOST --offshore-port=$OFFSHORE_PORT"]
